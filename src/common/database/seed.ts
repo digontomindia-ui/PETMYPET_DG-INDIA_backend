@@ -38,7 +38,7 @@ import { ReviewModel } from '../../modules/reviews/review.schema.js';
 import { WalletModel, WalletTransactionModel } from '../../modules/wallet/wallet.schema.js';
 import { WALLET_TRANSACTION_TYPES, WALLET_TRANSACTION_REASONS } from '../../modules/wallet/wallet.constants.js';
 import { LostAndFoundModel } from '../../modules/lost-and-found/lost-and-found.schema.js';
-import { LOST_AND_FOUND_TYPES, APPROVAL_STATUSES } from '../../modules/lost-and-found/lost-and-found.constants.js';
+import { LOST_AND_FOUND_TYPES, LOST_AND_FOUND_STATUSES, APPROVAL_STATUSES } from '../../modules/lost-and-found/lost-and-found.constants.js';
 import { ReferralModel } from '../../modules/referrals/referral.schema.js';
 import { REFERRAL_STATUSES, REFERRAL_REWARD_POINTS } from '../../modules/referrals/referral.constants.js';
 import { PetSwipeModel, PetMatchModel } from '../../modules/pet-companion/pet-companion.schema.js';
@@ -1123,6 +1123,159 @@ async function seed(): Promise<void> {
     sku: 'TOY-ROPE-001',
   });
 
+  // ---- More marketplace products (wider catalogue so every Shopping category,
+  //      price band and stock state — including out-of-stock — has something to show) ----
+  const puppyFoodProduct = await ProductModel.create({
+    name: 'Pedigree Puppy Chicken & Milk 3kg',
+    description: 'Complete nutrition for growing puppies, 2–12 months.',
+    category: PRODUCT_CATEGORIES.FOOD,
+    price: 849,
+    mrp: 999,
+    images: [seedImage('product-pedigree-puppy-3kg', 600, 600)],
+    stock: 70,
+    sku: 'FD-PED-PUP-3KG',
+  });
+  const catFoodProduct = await ProductModel.create({
+    name: 'Whiskas Ocean Fish Adult Cat Food 1.2kg',
+    description: 'Tasty, balanced dry food for adult cats.',
+    category: PRODUCT_CATEGORIES.FOOD,
+    price: 429,
+    mrp: 520,
+    images: [seedImage('product-whiskas-cat-1kg', 600, 600)],
+    stock: 90,
+    sku: 'FD-WSK-CAT-1KG',
+  });
+  await ProductModel.create({
+    name: 'Chicken Jerky Training Treats 200g',
+    description: 'High-reward, grain-free jerky treats for training.',
+    category: PRODUCT_CATEGORIES.FOOD,
+    price: 299,
+    mrp: 349,
+    images: [seedImage('product-jerky-treats', 600, 600)],
+    stock: 150,
+    sku: 'FD-TRT-JRK-200',
+  });
+  await ProductModel.create({
+    name: 'Broad-Spectrum Dewormer Tablets (4 tabs)',
+    description: 'Deworming tablets for dogs and cats. Consult your vet for dosage.',
+    category: PRODUCT_CATEGORIES.PHARMACY,
+    price: 189,
+    mrp: 240,
+    images: [seedImage('product-dewormer', 600, 600)],
+    stock: 65,
+    sku: 'PH-DWRM-004',
+  });
+  await ProductModel.create({
+    name: 'Joint & Hip Mobility Supplement (60 chews)',
+    description: 'Glucosamine + chondroitin chews for senior dogs.',
+    category: PRODUCT_CATEGORIES.PHARMACY,
+    price: 899,
+    mrp: 1099,
+    images: [seedImage('product-joint-supplement', 600, 600)],
+    stock: 40,
+    sku: 'PH-JOINT-060',
+  });
+  const shampooProduct = await ProductModel.create({
+    name: 'Oatmeal & Aloe Dog Shampoo 500ml',
+    description: 'Gentle, soap-free shampoo for sensitive skin.',
+    category: PRODUCT_CATEGORIES.GROOMING_SUPPLIES,
+    price: 399,
+    mrp: 499,
+    images: [seedImage('product-dog-shampoo', 600, 600)],
+    stock: 85,
+    sku: 'GR-SHMP-500',
+  });
+  await ProductModel.create({
+    name: 'Self-Cleaning Slicker Brush',
+    description: 'Removes loose fur and mats with one-click cleaning.',
+    category: PRODUCT_CATEGORIES.GROOMING_SUPPLIES,
+    price: 349,
+    mrp: 449,
+    images: [seedImage('product-slicker-brush', 600, 600)],
+    stock: 75,
+    sku: 'GR-BRSH-001',
+  });
+  await ProductModel.create({
+    name: 'Pet Grooming Nail Clipper with Safety Guard',
+    description: 'Stainless-steel clipper with built-in file.',
+    category: PRODUCT_CATEGORIES.GROOMING_SUPPLIES,
+    price: 229,
+    mrp: 299,
+    images: [seedImage('product-nail-clipper', 600, 600)],
+    stock: 110,
+    sku: 'GR-CLIP-001',
+  });
+  const leashProduct = await ProductModel.create({
+    name: 'Heavy-Duty Nylon Leash 1.5m',
+    description: 'Durable padded-handle leash for medium and large dogs.',
+    category: PRODUCT_CATEGORIES.ACCESSORIES,
+    price: 299,
+    mrp: 399,
+    images: [seedImage('product-nylon-leash', 600, 600)],
+    stock: 95,
+    sku: 'ACC-LSH-001',
+  });
+  await ProductModel.create({
+    name: 'Stainless Steel Non-Slip Food Bowl',
+    description: 'Rust-proof bowl with anti-skid rubber base.',
+    category: PRODUCT_CATEGORIES.ACCESSORIES,
+    price: 249,
+    mrp: 329,
+    images: [seedImage('product-steel-bowl', 600, 600)],
+    stock: 130,
+    sku: 'ACC-BWL-001',
+  });
+  await ProductModel.create({
+    name: 'Waterproof Dog Raincoat (Medium)',
+    description: 'Hooded raincoat with reflective strips for monsoon walks.',
+    category: PRODUCT_CATEGORIES.ACCESSORIES,
+    price: 599,
+    mrp: 799,
+    images: [seedImage('product-dog-raincoat', 600, 600)],
+    stock: 0, // intentionally out of stock to exercise the "sold out" UI state
+    sku: 'ACC-RNC-M-001',
+  });
+  await ProductModel.create({
+    name: 'Squeaky Latex Ball',
+    description: 'Bright, bouncy squeaky ball for fetch.',
+    category: PRODUCT_CATEGORIES.TOYS,
+    price: 149,
+    mrp: 199,
+    images: [seedImage('product-squeaky-ball', 600, 600)],
+    stock: 200,
+    sku: 'TOY-BALL-001',
+  });
+  await ProductModel.create({
+    name: 'Durable Chew Bone (Large)',
+    description: 'Long-lasting nylon chew bone for aggressive chewers.',
+    category: PRODUCT_CATEGORIES.TOYS,
+    price: 279,
+    mrp: 349,
+    images: [seedImage('product-chew-bone', 600, 600)],
+    stock: 90,
+    sku: 'TOY-BONE-L-001',
+  });
+  await ProductModel.create({
+    name: 'Clumping Cat Litter 5kg',
+    description: 'Low-dust, fast-clumping bentonite litter with odour control.',
+    category: PRODUCT_CATEGORIES.OTHER,
+    price: 499,
+    mrp: 649,
+    images: [seedImage('product-cat-litter-5kg', 600, 600)],
+    stock: 55,
+    sku: 'OT-LITR-5KG',
+  });
+  await ProductModel.create({
+    name: 'Super-Absorbent Pee Pads (30 pack)',
+    description: 'Leak-proof training pads for puppies and senior pets.',
+    category: PRODUCT_CATEGORIES.OTHER,
+    price: 549,
+    mrp: 699,
+    images: [seedImage('product-pee-pads-30', 600, 600)],
+    stock: 60,
+    sku: 'OT-PADS-030',
+  });
+
   // ---- Coupons ----------------------------------------------------------
   await CouponModel.create({
     code: 'WELCOME10',
@@ -1369,7 +1522,17 @@ async function seed(): Promise<void> {
   await seedWallet(rahul._id, 500);
 
   // ---- Cart + Order ---------------------------------------------------------
-  await CartModel.create({ userId: rahul._id, items: [{ productId: foodProduct._id, quantity: 1 }] });
+  // Rahul has a live, multi-line cart so GET /cart isn't a single-item stub.
+  await CartModel.create({
+    userId: rahul._id,
+    items: [
+      { productId: foodProduct._id, quantity: 1 },
+      { productId: leashProduct._id, quantity: 2 },
+      { productId: shampooProduct._id, quantity: 1 },
+    ],
+  });
+  // Priya has a cat-food item waiting in her cart too.
+  await CartModel.create({ userId: priya._id, items: [{ productId: catFoodProduct._id, quantity: 2 }] });
 
   await OrderModel.create({
     userId: priya._id,
@@ -1386,6 +1549,90 @@ async function seed(): Promise<void> {
     status: ORDER_STATUSES.DELIVERED,
     paymentMethod: ORDER_PAYMENT_METHODS.WALLET,
     paymentStatus: ORDER_PAYMENT_STATUSES.PAID,
+  });
+
+  // A spread of orders across the lifecycle so the "My Orders" list and status
+  // chips (PENDING / CONFIRMED / SHIPPED / DELIVERED / CANCELLED) all render.
+  await OrderModel.create({
+    userId: rahul._id,
+    items: [
+      { productId: puppyFoodProduct._id, name: puppyFoodProduct.name, price: puppyFoodProduct.price, quantity: 1 },
+      { productId: leashProduct._id, name: leashProduct.name, price: leashProduct.price, quantity: 1 },
+    ],
+    totalAmount: 849 + 299 + 40,
+    deliveryFee: 40,
+    shippingAddress: {
+      addressLine1: '221B Baker Street, Near HSR Layout',
+      city: 'Bangalore',
+      state: 'Karnataka',
+      postalCode: '560102',
+      country: 'India',
+    },
+    status: ORDER_STATUSES.SHIPPED,
+    paymentMethod: ORDER_PAYMENT_METHODS.RAZORPAY,
+    paymentStatus: ORDER_PAYMENT_STATUSES.PAID,
+  });
+  await OrderModel.create({
+    userId: ananya._id,
+    items: [{ productId: catFoodProduct._id, name: catFoodProduct.name, price: catFoodProduct.price, quantity: 2 }],
+    totalAmount: 429 * 2 + 40,
+    deliveryFee: 40,
+    shippingAddress: {
+      addressLine1: '12 MG Road',
+      city: 'Bangalore',
+      state: 'Karnataka',
+      postalCode: '560001',
+      country: 'India',
+    },
+    status: ORDER_STATUSES.PENDING,
+    paymentMethod: ORDER_PAYMENT_METHODS.CASH_ON_DELIVERY,
+    paymentStatus: ORDER_PAYMENT_STATUSES.PENDING,
+  });
+  await OrderModel.create({
+    userId: sourav._id,
+    items: [{ productId: shampooProduct._id, name: shampooProduct.name, price: shampooProduct.price, quantity: 1 }],
+    totalAmount: 399 + 40,
+    deliveryFee: 40,
+    shippingAddress: {
+      addressLine1: 'Sea View Road, New Digha',
+      city: 'Digha',
+      state: 'West Bengal',
+      postalCode: '721428',
+      country: 'India',
+    },
+    status: ORDER_STATUSES.CONFIRMED,
+    paymentMethod: ORDER_PAYMENT_METHODS.RAZORPAY,
+    paymentStatus: ORDER_PAYMENT_STATUSES.PAID,
+  });
+  await OrderModel.create({
+    userId: rahul._id,
+    items: [{ productId: catFoodProduct._id, name: catFoodProduct.name, price: catFoodProduct.price, quantity: 1 }],
+    totalAmount: 429 + 40,
+    deliveryFee: 40,
+    shippingAddress: {
+      addressLine1: '221B Baker Street, Near HSR Layout',
+      city: 'Bangalore',
+      state: 'Karnataka',
+      postalCode: '560102',
+      country: 'India',
+    },
+    status: ORDER_STATUSES.CANCELLED,
+    paymentMethod: ORDER_PAYMENT_METHODS.WALLET,
+    paymentStatus: ORDER_PAYMENT_STATUSES.REFUNDED,
+  });
+
+  // Product reviews so marketplace detail pages show ratings beyond the one food review above.
+  await ReviewModel.create({
+    productId: catFoodProduct._id,
+    userId: ananya._id,
+    rating: 4,
+    comment: 'My cat finishes the bowl every time. Good value.',
+  });
+  await ReviewModel.create({
+    productId: leashProduct._id,
+    userId: rahul._id,
+    rating: 5,
+    comment: 'Sturdy leash, comfortable handle. Highly recommend.',
   });
 
   // ---- Lost & Found -----------------------------------------------------
@@ -1412,8 +1659,99 @@ async function seed(): Promise<void> {
     age: '1 year',
     gender: PET_GENDERS.UNKNOWN,
     description: 'Found a friendly cat wandering near Indiranagar metro station.',
+    photoUrls: [seedImage('lost-and-found-indiranagar-cat', 600, 600)],
     lastSeenLocation: { type: 'Point', coordinates: jitter(KORAMANGALA, 4000) },
     contactPhone: rahul.phone,
+    approvalStatus: APPROVAL_STATUSES.PENDING,
+  });
+  // A second approved LOST post in Bangalore, with a reward, so the feed has more than one card.
+  await LostAndFoundModel.create({
+    reporterId: priya._id,
+    type: LOST_AND_FOUND_TYPES.LOST,
+    petName: 'Bella',
+    species: 'Dog',
+    breed: 'Beagle',
+    age: '2 years',
+    gender: PET_GENDERS.FEMALE,
+    rewardAmount: 3000,
+    description: 'Bella slipped her leash near Koramangala 5th Block. Very friendly, responds to her name.',
+    photoUrls: [seedImage('lost-and-found-bella', 600, 600)],
+    lastSeenLocation: { type: 'Point', coordinates: jitter(KORAMANGALA, 2000) },
+    contactPhone: priya.phone,
+    approvalStatus: APPROVAL_STATUSES.APPROVED,
+  });
+  // A resolved (reunited) post so the RESOLVED status renders somewhere.
+  await LostAndFoundModel.create({
+    reporterId: rahul._id,
+    type: LOST_AND_FOUND_TYPES.LOST,
+    petName: 'Shadow',
+    species: 'Cat',
+    breed: 'Persian',
+    age: '4 years',
+    gender: PET_GENDERS.MALE,
+    description: 'Shadow went missing from HSR Layout but has since been safely found. Thank you all!',
+    photoUrls: [seedImage('lost-and-found-shadow', 600, 600)],
+    lastSeenLocation: { type: 'Point', coordinates: jitter(KORAMANGALA, 1500) },
+    contactPhone: rahul.phone,
+    status: LOST_AND_FOUND_STATUSES.RESOLVED,
+    approvalStatus: APPROVAL_STATUSES.APPROVED,
+  });
+  // ---- Lost & Found around the Kolkata test location --------------------
+  await LostAndFoundModel.create({
+    reporterId: priya._id,
+    type: LOST_AND_FOUND_TYPES.LOST,
+    petName: 'Rocky',
+    species: 'Dog',
+    breed: 'German Shepherd',
+    age: '5 years',
+    gender: PET_GENDERS.MALE,
+    rewardAmount: 7000,
+    description: 'Lost near Park Street, Kolkata. Wearing a black harness with a name tag.',
+    photoUrls: [seedImage('lost-and-found-rocky-kolkata', 600, 600)],
+    lastSeenLocation: { type: 'Point', coordinates: jitter(KOLKATA, 2500) },
+    contactPhone: priya.phone,
+    approvalStatus: APPROVAL_STATUSES.APPROVED,
+  });
+  await LostAndFoundModel.create({
+    reporterId: rahul._id,
+    type: LOST_AND_FOUND_TYPES.FOUND,
+    species: 'Dog',
+    breed: 'Labrador',
+    age: 'Adult',
+    gender: PET_GENDERS.FEMALE,
+    description: 'Found a well-behaved Labrador near Salt Lake Sector V. Currently safe with me.',
+    photoUrls: [seedImage('lost-and-found-saltlake-lab', 600, 600)],
+    lastSeenLocation: { type: 'Point', coordinates: jitter(KOLKATA, 3500) },
+    contactPhone: rahul.phone,
+    approvalStatus: APPROVAL_STATUSES.APPROVED,
+  });
+  // ---- Lost & Found around the Digha test location ----------------------
+  await LostAndFoundModel.create({
+    reporterId: sourav._id,
+    type: LOST_AND_FOUND_TYPES.LOST,
+    petName: 'Bruno',
+    species: 'Dog',
+    breed: 'Indian Pariah',
+    age: '2 years',
+    gender: PET_GENDERS.MALE,
+    rewardAmount: 2000,
+    description: 'Lost near New Digha Beach during evening walk. Tan coat, white patch on chest.',
+    photoUrls: [seedImage('lost-and-found-bruno-digha', 600, 600)],
+    lastSeenLocation: { type: 'Point', coordinates: jitter(DIGHA, 1500) },
+    contactPhone: sourav.phone,
+    approvalStatus: APPROVAL_STATUSES.APPROVED,
+  });
+  await LostAndFoundModel.create({
+    reporterId: meera._id,
+    type: LOST_AND_FOUND_TYPES.FOUND,
+    species: 'Cat',
+    breed: 'Indie',
+    age: 'Kitten',
+    gender: PET_GENDERS.FEMALE,
+    description: 'Found a small kitten near Old Digha market. Looking for its owner.',
+    photoUrls: [seedImage('lost-and-found-digha-kitten', 600, 600)],
+    lastSeenLocation: { type: 'Point', coordinates: jitter(DIGHA, 1000) },
+    contactPhone: meera.phone,
     approvalStatus: APPROVAL_STATUSES.PENDING,
   });
 
