@@ -24,6 +24,7 @@
     "create-admin": "tsx src/common/database/ensure-admin.ts",
     "cleanup-provider-services": "tsx src/common/database/cleanup-deleted-provider-services.ts",
     "seed-dummy": "tsx src/common/database/seed-dummy-marketplace.ts",
+    "seed-dummy-companion": "tsx src/common/database/seed-dummy-pet-companion.ts",
     "docs:openapi": "tsx scripts/export-openapi.mts",
     "prepare": "husky"
   },
